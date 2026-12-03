@@ -87,7 +87,7 @@
     "imurmurhash": "^0.1.4",
     "jest": "30.5.2",
     "jest-junit": "17.0.0",
-    "npm-run-all2": "^7 || ^8",
+    "npm-run-all2": "^7 || ^8 || ^9",
     "typescript": "5.9.3",
     "xmlbuilder2": "^3.0.2 || ^4.0.3"
   },
