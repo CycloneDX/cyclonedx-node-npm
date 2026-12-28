@@ -58,14 +58,14 @@ export class PackageUrlFactory {
     try {
       // Do not beautify the parameters here, because that is in the domain of PackageURL and its representation.
       // No need to convert an empty "subpath" string to `undefined` and such.
-      return new PackageURL(
+      return this.restoreCase(new PackageURL(
         'npm',
         namespace,
         name,
         version,
         qualifiers,
         undefined
-      )
+      ), namespace, name)
     } catch {
       return undefined
     }
@@ -108,17 +108,31 @@ export class PackageUrlFactory {
     try {
       // Do not beautify the parameters here, because that is in the domain of PackageURL and its representation.
       // No need to convert an empty "subpath" string to `undefined` and such.
-      return new PackageURL(
+      return this.restoreCase(new PackageURL(
         'npm',
         namespace,
         name,
         packageJson.version,
         qualifiers,
         undefined
-      )
+      ), namespace, name)
     } catch {
       return undefined
     }
+  }
+
+  /**
+   * Namespaces and names of npm packages are case-sensitive, but `packageurl-js` 2.0.1 lowercases them.
+   * This puts the original case back. The name is trimmed, because `packageurl-js` trims it, too.
+   *
+   * @see {@link https://github.com/package-url/packageurl-js/issues/95}
+   */
+  private restoreCase(purl: PackageURL, namespace: string | undefined, name: string): PackageURL {
+    /* eslint-disable no-param-reassign -- ack */
+    purl.namespace = namespace
+    purl.name = name.trim()
+    /* eslint-enable no-param-reassign */
+    return purl
   }
 
 }

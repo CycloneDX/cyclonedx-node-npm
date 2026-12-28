@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 
 <!-- unreleased changes go here -->
 
+* Fixed
+  * PURLs keep the case of npm package names and scopes ([#1552] via [#1557])
+
+[#1552]: https://github.com/CycloneDX/cyclonedx-node-npm/issues/1552
+[#1557]: https://github.com/CycloneDX/cyclonedx-node-npm/pull/1557
+
 ## 7.0.1 - 2026-11-13
 
 * Docs
